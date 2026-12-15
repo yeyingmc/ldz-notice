@@ -48,7 +48,7 @@ svg#tree:active{cursor:grabbing}
   <b>图例：</b>（不分房，节点同色）　
 <b>嗣子</b>=过继入嗣　<b>出嗣</b>=出继他支　<b>殇</b>=未成年而亡　
   <b>止</b>=无嗣断支　<b>失考</b>=迁后失联　<b>迁</b>=外迁支<br>
-  本支<b>不分房</b>（桐厝围桐姓单支，继谦公一派）；诸子并出、旁支居多，断者止／殇／失考。
+  本支<b>不分房</b>（桐厝围桐姓单支，继谦公一派）；诸子并出、旁支居多，断者止／殇／失考。<br>世次用<b>针叶林总谱</b>：继谦公为十一世（迁桐厝围后第一传），兰字辈为廿一世。
 </div>
 <div id="pop"><h3>人口</h3><b>桐厝围 95 户 · 275 人</b>（桐姓；林地村针叶林片）<br>一区 11 户 33 人 · 二区 37 户 148 人 · 三区 47 户 94 人（二区按户均 4 人计）<br>历世（推测）：1730 约4 → 1970 约70 → 2000 约250 → 2010 约300（峰）→ 2026 约275<svg viewBox="0 0 252 80" width="100%" style="display:block;margin-top:4px"><polygon points="8.0,62.0 8.0,61.3 29.5,60.8 50.9,60.3 72.4,59.7 93.8,58.7 115.3,57.3 136.7,55.7 158.2,56.7 179.6,50.3 201.1,20.3 222.5,12.0 244.0,16.2 244.0,62.0" fill="#f0e4cc"/><polyline points="8.0,61.3 29.5,60.8 50.9,60.3 72.4,59.7 93.8,58.7 115.3,57.3 136.7,55.7 158.2,56.7 179.6,50.3 201.1,20.3 222.5,12.0 244.0,16.2" fill="none" stroke="#9d2a20" stroke-width="1.6"/><circle cx="8.0" cy="61.3" r="1.8" fill="#9d2a20"/><circle cx="29.5" cy="60.8" r="1.8" fill="#9d2a20"/><circle cx="50.9" cy="60.3" r="1.8" fill="#9d2a20"/><circle cx="72.4" cy="59.7" r="1.8" fill="#9d2a20"/><circle cx="93.8" cy="58.7" r="1.8" fill="#9d2a20"/><circle cx="115.3" cy="57.3" r="1.8" fill="#9d2a20"/><circle cx="136.7" cy="55.7" r="1.8" fill="#9d2a20"/><circle cx="158.2" cy="56.7" r="1.8" fill="#9d2a20"/><circle cx="179.6" cy="50.3" r="1.8" fill="#9d2a20"/><circle cx="201.1" cy="20.3" r="1.8" fill="#9d2a20"/><circle cx="222.5" cy="12.0" r="1.8" fill="#9d2a20"/><circle cx="244.0" cy="16.2" r="1.8" fill="#9d2a20"/><text x="156.0" y="9.0" font-size="8" fill="#9d2a20">2010年 300人（峰）</text><text x="8.0" y="74.0" font-size="7" fill="#8b7c62">1730</text><text x="244.0" y="74.0" font-size="7" fill="#8b7c62" text-anchor="end">2026</text></svg></div>
 <div id="panel"><h3 id="p-name"></h3><div id="p-body"></div></div>
@@ -87,7 +87,7 @@ function rebuild(){
   // 世次标尺
   for(let d=0; d<=maxDepth; d++){
     const t=el('text',{x:d*DX+4,y:18,fill:'#9a8a6a','font-size':12});
-    t.textContent='第 '+(d+1)+' 世'; vp.appendChild(t);
+    t.textContent='第 '+(d+11)+' 世'; vp.appendChild(t);
   }
   // 边
   all.forEach(n=>{ if(n._c) return;
@@ -102,7 +102,7 @@ function rebuild(){
     const g=el('g',{class:'node',transform:`translate(${n._x},${n._y*DY+Y0})`});
     const col=branchColor(n);
     g.appendChild(el('rect',{x:0,y:0,width:W,height:H,rx:5,fill:'#fffdf7',stroke:col,'stroke-width':1.4}));
-    const gg=el('text',{x:7,y:11,class:'gg'}); gg.textContent='第'+n.g+'世'; g.appendChild(gg);
+    const gg=el('text',{x:7,y:11,class:'gg'}); gg.textContent='第'+(n.g+10)+'世'; g.appendChild(gg);
     const sg=el('text',{x:W-6,y:11,class:'gg','text-anchor':'end'});
     sg.textContent = n.kids.length ? ('育'+cnNum(n.kids.length)+'子') : '无子';
     g.appendChild(sg);
@@ -119,7 +119,7 @@ function rebuild(){
       if(n.kids.length && !n._c && n.g < 21){ /* 展开后再点可收起 */ }
       if(n.kids.length){ n._c = !n._c; rebuild(); }
       document.getElementById('panel').style.display='block';
-      document.getElementById('p-name').textContent='第'+n.g+'世 · '+n.name;
+      document.getElementById('p-name').textContent='第'+(n.g+10)+'世 · '+n.name;
       let h='';
       if(n.kids.length){ h+='<div><span class="k">育子：</span>'+cnNum(n.kids.length)+'子（'+n.kids.map(k=>k.name).join('、')+'）</div>'; }
       else { h+='<div><span class="k">育子：</span>无子</div>'; }
