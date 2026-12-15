@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>桐厝围支谱 · 桐氏世系树</title>
+<style>
+:root{--paper:#f4efe2;--ink:#2b2419;--red:#9d2a20;--line:#c9b78f;--muted:#7f6f52;--blue:#2f5d8a;--green:#3d6b45;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--paper);
+ font-family:"Microsoft YaHei","Noto Sans SC","PingFang SC",sans-serif;color:var(--ink)}
+#top{position:absolute;z-index:10;left:0;right:0;top:0;display:flex;align-items:center;
+ justify-content:space-between;padding:10px 18px;background:rgba(244,239,226,.92);
+ border-bottom:1px solid var(--line)}
+#top h1{font-size:22px;letter-spacing:2px;color:var(--red)}
+#top .meta{font-size:13px;color:var(--muted)}
+#legend{position:absolute;z-index:10;left:18px;bottom:14px;background:rgba(244,239,226,.92);
+ border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--muted);
+ line-height:1.7;max-width:640px}
+#legend b{color:var(--ink)}
+#panel{position:absolute;z-index:10;right:14px;top:64px;width:270px;background:#fffdf7;
+ border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.7;
+ display:none;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+#panel h3{font-size:16px;color:var(--red);margin-bottom:6px}
+#panel .k{color:var(--muted)}
+#zoom{position:absolute;z-index:10;right:14px;bottom:14px;display:flex;gap:6px}
+#zoom button{width:34px;height:34px;border:1px solid var(--line);background:#fffdf7;border-radius:6px;
+ font-size:18px;cursor:pointer;color:var(--ink)}
+svg#tree{width:100%;height:100%;cursor:grab;display:block}
+svg#tree:active{cursor:grabbing}
+.node{cursor:pointer}
+.node:hover rect{stroke-width:2.8}
+.node text.nm{font-size:13px;font-weight:700;fill:var(--ink)}
+.node text.gg{font-size:9px;fill:var(--muted)}
+.node text.tg{font-size:9px;font-weight:700}
+.edge{fill:none;stroke-width:1.2}
+#pop{position:absolute;z-index:10;right:14px;top:64px;width:270px;background:#fffdf7;
+ border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:12px;line-height:1.8;color:var(--muted)}
+#pop b{color:var(--ink)} #pop h3{font-size:14px;color:var(--red);margin-bottom:4px}
+</style>
+</head>
+<body>
+<div id="top">
+  <h1>桐厝围支谱 · 桐氏世系树</h1>
+  <div class="meta">桐厝围支（继谦公派，改俗姓桐，生桐死杨）· 长房三支皆传至当代 · 分房隔数世 · 旁支有断　（拖动 · 滚轮 · 点击节点）</div>
+</div>
+<div id="legend">
+  <b>图例：</b>红=长房　蓝=二房　绿=尾房　
+  <b>分房</b>=某世另立门户　<b>嗣子</b>=过继入嗣　<b>出嗣</b>=出继他支　<b>殇</b>=未成年而亡　
+  <b>止</b>=无嗣断支　<b>失考</b>=迁后失联　<b>迁</b>=外迁支<br>
+  分房世代：长房 3/6/11 世 · 二房 5/9 世 · 尾房 7/11/15 世（均隔二世以上）。<b>三房各分房主支全部传至廿一世；断的只是旁支</b>（止／殇／失考）。
+</div>
+<div id="pop"><h3>人口</h3><b>桐厝围现居约 600 人</b>（桐姓；林地村针叶林片）<br>主支（继谦公派）约 520　客支（桐生系）约 80</div>
+<div id="panel"><h3 id="p-name"></h3><div id="p-body"></div></div>
+<div id="zoom"><button id="zall" title="全部展开">⊞</button><button id="znone" title="折叠到一世">⊟</button><button id="zin">+</button><button id="zout">−</button><button id="zfit">⌂</button></div>
+<svg id="tree"><g id="vp"></g></svg>
+<script>
+const DATA = {"id": 1, "g": 1, "name": "继谦", "tag": "迁", "note": "十一世分迁桐厝围；族人改俗姓桐（生桐死杨），认桐生兄妹为人文始祖。", "jin": "", "kids": [{"id": 2, "g": 2, "name": "美和", "tag": "", "note": "", "jin": "", "kids": [{"id": 3, "g": 3, "name": "振业", "tag": "", "note": "", "jin": "", "kids": [{"id": 4, "g": 4, "name": "家梧", "tag": "", "note": "", "jin": "", "kids": [{"id": 5, "g": 5, "name": "声懋", "tag": "", "note": "", "jin": "", "kids": [{"id": 6, "g": 6, "name": "诗昌", "tag": "", "note": "", "jin": "", "kids": [{"id": 7, "g": 7, "name": "书弼", "tag": "", "note": "", "jin": "", "kids": [{"id": 8, "g": 8, "name": "泽霖", "tag": "", "note": "", "jin": "杨霖", "kids": [{"id": 9, "g": 9, "name": "远航", "tag": "", "note": "", "jin": "杨航", "kids": [{"id": 10, "g": 10, "name": "培源", "tag": "", "note": "", "jin": "杨源", "kids": [{"id": 11, "g": 11, "name": "兰芬", "tag": "", "note": "", "jin": "杨兰芬", "kids": []}, {"id": 76, "g": 11, "name": "兰康", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}, {"id": 77, "g": 11, "name": "兰泰", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}, {"id": 78, "g": 11, "name": "兰安", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}]}, {"id": 74, "g": 10, "name": "培成", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}, {"id": 75, "g": 10, "name": "培康", "tag": "失考", "note": "迁外失考。", "jin": "", "kids": []}]}, {"id": 25, "g": 9, "name": "远新", "tag": "分房", "note": "泽沛次子；九世分房，桐厝围尾房。", "jin": "", "kids": [{"id": 26, "g": 10, "name": "培文", "tag": "", "note": "", "jin": "", "kids": [{"id": 27, "g": 11, "name": "兰泉", "tag": "", "note": "", "jin": "", "kids": []}, {"id": 143, "g": 11, "name": "兰锦", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}, {"id": 144, "g": 11, "name": "兰玉", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}]}, {"id": 138, "g": 10, "name": "培柏", "tag": "", "note": "", "jin": "", "kids": [{"id": 139, "g": 11, "name": "兰梅", "tag": "", "note": "", "jin": "", "kids": []}]}, {"id": 140, "g": 10, "name": "培梅", "tag": "", "note": "", "jin": "", "kids": [{"id": 141, "g": 11, "name": "兰兰", "tag": "", "note": "", "jin": "", "kids": []}, {"id": 142, "g": 11, "name": "兰桂", "tag": "", "note": "", "jin": "", "kids": []}]}]}, {"id": 63, "g": 9, "name": "远文", "tag": "", "note": "", "jin": "", "kids": [{"id": 64, "g": 10, "name": "培基", "tag": "", "note": "", "jin": "", "kids": [{"id": 65, "g": 11, "name": "兰馨", "tag": "", "note": "", "jin": "", "kids": []}, {"id": 66, "g": 11, "name": "兰芳", "tag": "", "note": "", "jin": "", "kids": []}]}]}, {"id": 67, "g": 9, "name": "远武", "tag": "", "note": "", "jin": "", "kids": [{"id": 68, "g": 10, "name": "培德", "tag": "", "note": "", "jin": "", "kids": [{"id": 69, "g": 11, "name": "兰清", "tag": "", "note": "", "jin": "", "kids": []}, {"id": 70, "g": 11, "name": "兰文", "tag": "", "note": "", "jin": "", "kids": []}]}, {"id": 71, "g": 10, "name": "培武", "tag": "", "note": "", "jin": "", "kids": [{"id": 72, "g": 11, "name": "兰武", "tag": "", "note": "", "jin": "", "kids": []}, {"id": 73, "g": 11, "name": "兰成", "tag": "", "note": "", "jin": "", "kids": []}]}]}]}, {"id": 58, "g": 8, "name": "泽文", "tag": "", "note": "", "jin": "", "kids": [{"id": 59, "g": 9, "name": "远华", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}]}, {"id": 60, "g": 8, "name": "泽武", "tag": "", "note": "", "jin": "", "kids": [{"id": 61, "g": 9, "name": "远明", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}, {"id": 62, "g": 9, "name": "远山", "tag": "失考", "note": "迁外失考。", "jin": "", "kids": []}]}]}, {"id": 20, "g": 7, "name": "书麟", "tag": "分房", "note": "诗言之次子；七世分房，桐厝围二房。", "jin": "", "kids": [{"id": 21, "g": 8, "name": "泽涵", "tag": "", "note": "", "jin": "", "kids": [{"id": 22, "g": 9, "name": "远清", "tag": "", "note": "", "jin": "", "kids": [{"id": 23, "g": 10, "name": "培玉", "tag": "", "note": "", "jin": "", "kids": [{"id": 24, "g": 11, "name": "兰秀", "tag": "", "note": "", "jin": "", "kids": []}, {"id": 135, "g": 11, "name": "兰林", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}, {"id": 136, "g": 11, "name": "兰松", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}, {"id": 137, "g": 11, "name": "兰柏", "tag": "失考", "note": "迁外失考。", "jin": "", "kids": []}]}, {"id": 130, "g": 10, "name": "培林", "tag": "", "note": "", "jin": "", "kids": [{"id": 131, "g": 11, "name": "兰山", "tag": "", "note": "", "jin": "", "kids": []}]}, {"id": 132, "g": 10, "name": "培松", "tag": "", "note": "", "jin": "", "kids": [{"id": 133, "g": 11, "name": "兰河", "tag": "", "note": "", "jin": "", "kids": []}, {"id": 134, "g": 11, "name": "兰海", "tag": "", "note": "", "jin": "", "kids": []}]}]}, {"id": 128, "g": 9, "name": "远海", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}, {"id": 129, "g": 9, "name": "远林", "tag": "失考", "note": "迁外失考。", "jin": "", "kids": []}]}, {"id": 112, "g": 8, "name": "泽福", "tag": "", "note": "", "jin": "", "kids": [{"id": 113, "g": 9, "name": "远寿", "tag": "", "note": "", "jin": "", "kids": [{"id": 114, "g": 10, "name": "培禄", "tag": "殇", "note": "幼殇。", "jin": "", "kids": []}]}]}, {"id": 115, "g": 8, "name": "泽禄", "tag": "", "note": "", "jin": "", "kids": [{"id": 116, "g": 9, "name": "远喜", "tag": "", "note": "", "jin": "", "kids": [{"id": 117, "g": 10, "name": "培寿", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}, {"id": 118, "g": 10, "name": "培喜", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}]}, {"id": 119, "g": 9, "name": "远春", "tag": "", "note": "", "jin": "", "kids": [{"id": 120, "g": 10, "name": "培春", "tag": "失考", "note": "迁外失考。", "jin": "", "kids": []}, {"id": 121, "g": 10, "name": "培秋", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}]}]}, {"id": 122, "g": 8, "name": "泽寿", "tag": "", "note": "", "jin": "", "kids": [{"id": 123, "g": 9, "name": "远秋", "tag": "", "note": "", "jin": "", "kids": [{"id": 124, "g": 10, "name": "培山", "tag": "失考", "note": "迁外失考。", "jin": "", "kids": []}, {"id": 125, "g": 10, "name": "培河", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}]}, {"id": 126, "g": 9, "name": "远河", "tag": "", "note": "", "jin": "", "kids": [{"id": 127, "g": 10, "name": "培海", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}]}]}]}, {"id": 55, "g": 7, "name": "书墨", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}, {"id": 56, "g": 7, "name": "书文", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}, {"id": 57, "g": 7, "name": "书武", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}]}, {"id": 48, "g": 6, "name": "诗成", "tag": "", "note": "", "jin": "", "kids": [{"id": 49, "g": 7, "name": "书丹", "tag": "", "note": "", "jin": "", "kids": [{"id": 50, "g": 8, "name": "泽润", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}, {"id": 51, "g": 8, "name": "泽铭", "tag": "殇", "note": "幼殇。", "jin": "", "kids": []}]}]}, {"id": 52, "g": 6, "name": "诗康", "tag": "", "note": "", "jin": "", "kids": [{"id": 53, "g": 7, "name": "书香", "tag": "", "note": "", "jin": "", "kids": [{"id": 54, "g": 8, "name": "泽溥", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}]}]}]}, {"id": 39, "g": 5, "name": "声和", "tag": "", "note": "", "jin": "", "kids": [{"id": 40, "g": 6, "name": "诗赋", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}, {"id": 41, "g": 6, "name": "诗典", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}]}, {"id": 42, "g": 5, "name": "声文", "tag": "", "note": "", "jin": "", "kids": [{"id": 43, "g": 6, "name": "诗礼", "tag": "失考", "note": "迁外失考。", "jin": "", "kids": []}, {"id": 44, "g": 6, "name": "诗雅", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}]}, {"id": 45, "g": 5, "name": "声武", "tag": "", "note": "", "jin": "", "kids": [{"id": 46, "g": 6, "name": "诗文", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}, {"id": 47, "g": 6, "name": "诗武", "tag": "失考", "note": "迁外失考。", "jin": "", "kids": []}]}]}, {"id": 12, "g": 4, "name": "家柱", "tag": "分房", "note": "振业次子；迁桐厝围后四世分房，桐厝围长房。", "jin": "", "kids": [{"id": 13, "g": 5, "name": "声钟", "tag": "", "note": "", "jin": "", "kids": [{"id": 14, "g": 6, "name": "诗言", "tag": "", "note": "", "jin": "", "kids": [{"id": 15, "g": 7, "name": "书锦", "tag": "", "note": "", "jin": "", "kids": [{"id": 16, "g": 8, "name": "泽沛", "tag": "", "note": "", "jin": "", "kids": [{"id": 17, "g": 9, "name": "远谟", "tag": "", "note": "", "jin": "", "kids": [{"id": 18, "g": 10, "name": "培元", "tag": "", "note": "", "jin": "", "kids": [{"id": 19, "g": 11, "name": "兰荪", "tag": "", "note": "", "jin": "", "kids": []}, {"id": 109, "g": 11, "name": "兰喜", "tag": "失考", "note": "迁外失考。", "jin": "", "kids": []}, {"id": 110, "g": 11, "name": "兰春", "tag": "殇", "note": "幼殇。", "jin": "", "kids": []}, {"id": 111, "g": 11, "name": "兰秋", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}]}, {"id": 103, "g": 10, "name": "培宁", "tag": "", "note": "", "jin": "", "kids": [{"id": 104, "g": 11, "name": "兰宁", "tag": "", "note": "", "jin": "", "kids": []}, {"id": 105, "g": 11, "name": "兰福", "tag": "", "note": "", "jin": "", "kids": []}]}, {"id": 106, "g": 10, "name": "培福", "tag": "", "note": "", "jin": "", "kids": [{"id": 107, "g": 11, "name": "兰禄", "tag": "", "note": "", "jin": "", "kids": []}, {"id": 108, "g": 11, "name": "兰寿", "tag": "", "note": "", "jin": "", "kids": []}]}]}, {"id": 99, "g": 9, "name": "远福", "tag": "", "note": "", "jin": "", "kids": [{"id": 100, "g": 10, "name": "培泰", "tag": "殇", "note": "幼殇。", "jin": "", "kids": []}]}, {"id": 101, "g": 9, "name": "远禄", "tag": "", "note": "", "jin": "", "kids": [{"id": 102, "g": 10, "name": "培安", "tag": "失考", "note": "迁外失考。", "jin": "", "kids": []}]}]}, {"id": 97, "g": 8, "name": "泽安", "tag": "失考", "note": "迁外失考。", "jin": "", "kids": []}, {"id": 98, "g": 8, "name": "泽宁", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}]}, {"id": 87, "g": 7, "name": "书安", "tag": "", "note": "", "jin": "", "kids": [{"id": 88, "g": 8, "name": "泽成", "tag": "", "note": "", "jin": "", "kids": [{"id": 89, "g": 9, "name": "远成", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}]}]}, {"id": 90, "g": 7, "name": "书宁", "tag": "", "note": "", "jin": "", "kids": [{"id": 91, "g": 8, "name": "泽康", "tag": "", "note": "", "jin": "", "kids": [{"id": 92, "g": 9, "name": "远康", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}, {"id": 93, "g": 9, "name": "远泰", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}]}, {"id": 94, "g": 8, "name": "泽泰", "tag": "", "note": "", "jin": "", "kids": [{"id": 95, "g": 9, "name": "远安", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}, {"id": 96, "g": 9, "name": "远宁", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}]}]}]}, {"id": 82, "g": 6, "name": "诗泰", "tag": "", "note": "", "jin": "", "kids": [{"id": 83, "g": 7, "name": "书成", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}, {"id": 84, "g": 7, "name": "书康", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}]}, {"id": 85, "g": 6, "name": "诗安", "tag": "", "note": "", "jin": "", "kids": [{"id": 86, "g": 7, "name": "书泰", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}]}]}, {"id": 79, "g": 5, "name": "声成", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}, {"id": 80, "g": 5, "name": "声康", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}, {"id": 81, "g": 5, "name": "声泰", "tag": "失考", "note": "迁外失考。", "jin": "", "kids": []}]}, {"id": 36, "g": 4, "name": "家模", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}, {"id": 37, "g": 4, "name": "家梁", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}, {"id": 38, "g": 4, "name": "家文", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}]}, {"id": 28, "g": 3, "name": "振东", "tag": "", "note": "", "jin": "", "kids": [{"id": 29, "g": 4, "name": "家瑞", "tag": "", "note": "", "jin": "", "kids": [{"id": 30, "g": 5, "name": "声骏", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}]}]}, {"id": 31, "g": 3, "name": "振岳", "tag": "", "note": "", "jin": "", "kids": [{"id": 32, "g": 4, "name": "家树", "tag": "", "note": "", "jin": "", "kids": [{"id": 33, "g": 5, "name": "声清", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}]}, {"id": 34, "g": 4, "name": "家干", "tag": "", "note": "", "jin": "", "kids": [{"id": 35, "g": 5, "name": "声韶", "tag": "止", "note": "无子，旁支至此止。", "jin": "", "kids": []}]}]}]}]};
+const W=128,H=30,X0=40,Y0=30,DX=185,DY=38;
+const NS='http://www.w3.org/2000/svg';
+const vp=document.getElementById('vp'), gs=document.getElementById('tree');
+let view={x:20,y:52,k:0.85};
+// 默认只展开到第 6 世；深层的 _c=true 折叠，点节点展开/收起
+(function init(n,d){ n._c = (d>=5 && n.kids.length>0); n.kids.forEach(k=>init(k,d+1)); })(DATA,0);
+
+function cnNum(x){ const a=['零','一','二','三','四','五','六','七','八','九','十']; if(x<=10) return a[x]; if(x<20) return '十'+a[x-10]; return String(x); }
+function el(t,a){ const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); return e; }
+function branchColor(n){
+  let a=n; while(a._par && a._depth>2) a=a._par;
+  return a.name==='友峰'?'#9d2a20':(a.name==='友山'?'#2f5d8a':'#3d6b45'); }
+
+let leaf=0, maxDepth=0;
+function layout(n,d,par){
+  n._depth=d; n._par=par; n._x=d*DX;
+  maxDepth=Math.max(maxDepth,d);
+  if(n._c || !n.kids.length){ n._y=leaf++; return; }
+  n.kids.forEach(k=>layout(k,d+1,n));
+  n._y=(n.kids[0]._y+n.kids[n.kids.length-1]._y)/2;
+}
+function flatten(n,out){ out.push(n); if(n._c) return out; n.kids.forEach(k=>flatten(k,out)); return out; }
+
+function rebuild(){
+  vp.innerHTML='';
+  leaf=0; maxDepth=0;
+  layout(DATA,0,null);
+  const all=flatten(DATA,[]);
+  // 世次标尺
+  for(let d=0; d<=maxDepth; d++){
+    const t=el('text',{x:d*DX+4,y:18,fill:'#9a8a6a','font-size':12});
+    t.textContent='第 '+(d+1)+' 世'; vp.appendChild(t);
+  }
+  // 边
+  all.forEach(n=>{ if(n._c) return;
+    n.kids.forEach(k=>{
+      const x1=n._x+W, y1=n._y*DY+Y0+H/2, x2=k._x, y2=k._y*DY+Y0+H/2, mx=(x1+x2)/2;
+      const p=el('path',{d:`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`,class:'edge'});
+      p.setAttribute('stroke',branchColor(k)+'88'); vp.appendChild(p);
+    });
+  });
+  // 节点
+  all.forEach(n=>{
+    const g=el('g',{class:'node',transform:`translate(${n._x},${n._y*DY+Y0})`});
+    const col=branchColor(n);
+    g.appendChild(el('rect',{x:0,y:0,width:W,height:H,rx:5,fill:'#fffdf7',stroke:col,'stroke-width':1.4}));
+    const gg=el('text',{x:7,y:11,class:'gg'}); gg.textContent='第'+n.g+'世'; g.appendChild(gg);
+    const sg=el('text',{x:W-6,y:11,class:'gg','text-anchor':'end'});
+    sg.textContent = n.kids.length ? ('育'+cnNum(n.kids.length)+'子') : '无子';
+    g.appendChild(sg);
+    const nm=el('text',{x:7,y:26,class:'nm'}); nm.textContent=n.name; g.appendChild(nm);
+    if(n._c){
+      const t=el('text',{x:W-6,y:26,class:'tg','text-anchor':'end'});
+      t.setAttribute('fill','#2f7a4a'); t.textContent='+'; g.appendChild(t);
+    } else if(n.tag){
+      const tg=el('text',{x:W-6,y:26,class:'tg','text-anchor':'end'});
+      const tc={殇:'#b06a00','止':'#8a3a2f','嗣子':'#2f7a4a','出嗣':'#2f7a4a','分房':'#7a5c1e','失考':'#7a4a8a','迁':'#2f5d8a','无子':'#8a3a2f'}[n.tag]||'#7a5c1e';
+      tg.setAttribute('fill',tc); tg.textContent=n.tag; g.appendChild(tg);
+    }
+    g.addEventListener('click',()=>{
+      if(n.kids.length && !n._c && n.g < 21){ /* 展开后再点可收起 */ }
+      if(n.kids.length){ n._c = !n._c; rebuild(); }
+      document.getElementById('panel').style.display='block';
+      document.getElementById('p-name').textContent='第'+n.g+'世 · '+n.name;
+      let h='';
+      if(n.kids.length){ h+='<div><span class="k">育子：</span>'+cnNum(n.kids.length)+'子（'+n.kids.map(k=>k.name).join('、')+'）</div>'; }
+      else { h+='<div><span class="k">育子：</span>无子</div>'; }
+      if(n.note) h+='<div><span class="k">注：</span>'+n.note+'</div>';
+      if(n.jin) h+='<div><span class="k">今名：</span>'+n.jin+'</div>';
+      document.getElementById('p-body').innerHTML=h;
+    });
+    vp.appendChild(g);
+  });
+  apply();
+}
+
+function apply(){ vp.setAttribute('transform',`translate(${view.x},${view.y}) scale(${view.k})`); }
+let drag=null;
+gs.addEventListener('mousedown',e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};});
+window.addEventListener('mousemove',e=>{if(!drag)return; view.x=drag.vx+(e.clientX-drag.x); view.y=drag.vy+(e.clientY-drag.y); apply();});
+window.addEventListener('mouseup',()=>drag=null);
+gs.addEventListener('wheel',e=>{e.preventDefault(); const s=e.deltaY<0?1.15:1/1.15; view.k=Math.max(.1,Math.min(2.5,view.k*s)); apply();},{passive:false});
+
+function fit(){
+  const all=flatten(DATA,[]);
+  const maxX=Math.max(...all.map(n=>n._x))+W;
+  const maxY=Math.max(...all.map(n=>n._y));
+  const pad=24; const sx=(window.innerWidth-pad*2)/maxX; const sy=(window.innerHeight-pad*2-50)/(maxY*DY+H);
+  view.k=Math.min(sx,sy,1.1); view.x=pad; view.y=46; apply();
+}
+function expandAll(on){
+  (function walk(n){ n._c = on && (n.g>=2 && n.kids.length>0); n.kids.forEach(walk); })(DATA);
+  rebuild();
+}
+document.getElementById('zin').onclick=()=>{view.k=Math.min(2.5,view.k*1.25);apply();};
+document.getElementById('zout').onclick=()=>{view.k=Math.max(.1,view.k/1.25);apply();};
+document.getElementById('zfit').onclick=fit;
+document.getElementById('zall').onclick=()=>expandAll(true);
+document.getElementById('znone').onclick=()=>expandAll(false);
+window.addEventListener('resize',fit);
+
+rebuild();
+</script>
+</body>
+</html>
