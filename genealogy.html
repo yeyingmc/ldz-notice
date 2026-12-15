@@ -72,6 +72,11 @@ layout(DATA,0,null);
 const all=flat(DATA);
 const maxY=Math.max(...all.map(n=>n.y));
 const maxX=Math.max(...all.map(n=>n.x));
+const maxDepth=Math.max(...all.map(n=>n.depth));
+for(let d=0; d<=maxDepth; d++){
+  const t=el('text',{x:d*DX+4,y:18,fill:'#9a8a6a','font-size':12});
+  t.textContent='第 '+d+' 世'; vp.appendChild(t);
+}
 all.forEach(n=>n.kids.forEach(k=>{
   const x1=n.x+W, y1=n.y*DY+Y0+H/2, x2=k.x, y2=k.y*DY+Y0+H/2, mx=(x1+x2)/2;
   const p=el('path',{d:`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`,class:'edge'});
@@ -111,9 +116,15 @@ function fit(){
 }
 document.getElementById('zin').onclick=()=>{view.k=Math.min(3,view.k*1.25);apply();};
 document.getElementById('zout').onclick=()=>{view.k=Math.max(.05,view.k/1.25);apply();};
+function fitReadable(){
+  const pad=20;
+  view.k=0.85; view.x=pad-view.x*0; view.y=52; apply();
+  gs.scrollLeft=0;
+}
 document.getElementById('zfit').onclick=fit;
 window.addEventListener('resize',fit);
-fit();
+// 打开时以可读比例显示「一世 → 早几世」，全图用 ⌂
+view.k=0.85; view.x=20; view.y=52; apply();
 </script>
 </body>
 </html>
