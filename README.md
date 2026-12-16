@@ -7,6 +7,7 @@
 | 文件 | 内容 |
 |---|---|
 | index.html | 镇区宣传栏：8 条标语轮播 + 滚动字幕 + 时钟（608×352 屏） |
+| gate.html | **村委大门顶滚动宣传屏（网页版）**：单行 LED 走字，16 条党建／乡村振兴标语 |
 | posters.html | 5:3 公益海报轮播（9 张） |
 | genealogy.html | 针叶林村杨氏族谱世系树（788 节点，可折叠） |
 | tongcuowei.html | 桐厝围支谱世系树（56 节点） |
@@ -17,13 +18,16 @@
 2. Settings → Pages → Source: **Deploy from a branch** → main / / (root) → Save
 3. 等 1–2 分钟，访问 https://yeyingmc.github.io/ldz-notice/
 
-## 村委大门滚动屏（已改方块 mod）
+## 村委大门滚动屏（两种都保留）
 
-**已改为游戏内方块 mod：AI生成\mod_宣传屏\ldz_ledscreen-1.0.0.jar**（不联网、不用网页）
+**① 游戏内方块 mod（不联网、终端控制）**：AI生成\mod_宣传屏\ldz_ledscreen-1.0.0.jar
 
 - 新方块「滚动宣传屏」：一个完整方块，放在村委大门顶；**空手右键**直接弹出「宣传屏终端」
 - 终端里填四条标语、速度、颜色、朝向，保存即生效并同步给周围玩家
-- 不再需要 gate.html / WebDisplays 屏
+
+**② 网页版（WebDisplays 屏）**：https://yeyingmc.github.io/ldz-notice/gate.html
+
+- 黑底红黄 LED 走字屏，16 条标语循环滚动；WebDisplays 屏空手 Shift+右键填网址
 
 ## 在游戏内打开其他页
 
