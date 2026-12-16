@@ -27,7 +27,7 @@ body::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
 <script>
 /*
   可选 URL 参数（WebDisplays 屏幕网址后加 ?mode=1&dwell=2&gap=1&speed=14）：
-    mode  : 0 滚动不停 / 1 滚到中间停 / 2 静止单句停   默认 1
+    mode  : 0 滚动不停 / 1 滚到中间停 / 2 静止单句停   默认 0
     speed : 滚动速度，单位 vw/秒（越大越快）            默认 14
     dwell : 停留秒数（mode 1 居中停、mode 2 静止显示）  默认 2
     gap   : 一句消失后到下一句出现的间隔秒数            默认 1
@@ -57,7 +57,7 @@ body::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
     if(!isFinite(v)) return def;
     return Math.max(min, Math.min(max, v));
   }
-  var MODE  = num('mode', 1, 0, 2);
+  var MODE  = num('mode', 0, 0, 2);
   var SPEED = num('speed', 14, 1, 100);
   var DWELL = num('dwell', 2, 0, 20);
   var GAP   = num('gap', 1, 0, 20);
@@ -80,7 +80,7 @@ body::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
     var fs = H * 0.70;
     line.style.fontSize = fs + 'px';
     var tw = line.getBoundingClientRect().width;
-    if(MODE === 2 && tw > W * 0.97){
+    if(MODE !== 0 && tw > W * 0.97){
       fs = fs * (W * 0.97) / tw;
       line.style.fontSize = fs + 'px';
       tw = line.getBoundingClientRect().width;
