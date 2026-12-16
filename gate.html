@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>林地村 · 村委大门顶滚动宣传屏</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#050403;}
+body{position:relative;display:flex;align-items:center;}
+.frame{position:absolute;inset:0;border:1.2vh solid #2a0c0c;box-shadow:inset 0 0 4vh rgba(0,0,0,.8);pointer-events:none;z-index:3;}
+.marquee{width:100%;height:100%;overflow:hidden;display:flex;align-items:center;background:
+ radial-gradient(ellipse at 50% 50%, #1a0b08 0%, #0b0504 70%, #040302 100%);}
+.track{display:flex;flex:none;white-space:nowrap;will-change:transform;
+ animation:run linear infinite;}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.seg{display:flex;flex:none;align-items:center;padding-right:9vw;font-weight:900;
+ font-family:"Microsoft YaHei","Noto Sans SC","PingFang SC","Heiti SC",sans-serif;font-size:60vh;line-height:1;
+ letter-spacing:.12em;}
+.seg .r{color:#ff2a1c;text-shadow:0 0 .6vh #ff3a2a,0 0 1.8vh #b00d0d,0 0 3.4vh #7a0606;}
+.seg .y{color:#ffd23a;text-shadow:0 0 .6vh #ffe27a,0 0 1.8vh #b07d00,0 0 3.4vh #7a5200;}
+.seg .sep{color:#8a1a12;font-size:44vh;margin:0 3.2vw;text-shadow:none;}
+body::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+ background-image:radial-gradient(circle, rgba(0,0,0,.55) 1.1px, transparent 1.7px);
+ background-size:3px 3px;}
+</style>
+</head>
+<body>
+<div class="frame"></div>
+<div class="marquee">
+  <div class="track" id="track"></div>
+</div>
+<script>
+(function(){
+  var MSG = [
+    ['听党话　感党恩　跟党走','r'],
+    ['不忘初心　牢记使命','y'],
+    ['深入学习贯彻党的二十大精神','r'],
+    ['全面推进乡村振兴　建设宜居宜业和美乡村','y'],
+    ['共建文明村镇　共享美好生活','r'],
+    ['绿水青山就是金山银山','y'],
+    ['人民对美好生活的向往　就是我们的奋斗目标','r'],
+    ['党建引领基层治理　共建和谐美丽林地','y'],
+    ['发展壮大集体经济　走共同富裕道路','r'],
+    ['弘扬社会主义核心价值观','y'],
+    ['爱国　敬业　诚信　友善','r'],
+    ['村规民约人人守　文明乡风代代传','y'],
+    ['森林防火　人人有责','r'],
+    ['珍爱生命　远离毒品','y'],
+    ['传承优良家风　建设文明家庭','r'],
+    ['尊老爱幼　邻里和睦','y']
+  ];
+  var track = document.getElementById('track');
+  function seg(){
+    var s = document.createElement('div'); s.className='seg';
+    MSG.forEach(function(m, i){
+      var t = document.createElement('span'); t.className = m[1]; t.textContent = m[0];
+      s.appendChild(t);
+      if(i < MSG.length-1){ var p=document.createElement('span'); p.className='sep'; p.textContent='★'; s.appendChild(p); }
+    });
+    return s;
+  }
+  track.appendChild(seg());
+  track.appendChild(seg());
+  function fit(){
+    var trackW = track.scrollWidth;
+    var copyW = trackW/2;
+    if(!copyW) return;
+    var speed = Math.max(110, window.innerWidth * 0.16); // px/s，随屏宽略调
+    track.style.animationDuration = (copyW / speed) + 's';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  // 字体载入后重算一次
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(fit); }
+})();
+</script>
+</body>
+</html>
