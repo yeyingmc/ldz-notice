@@ -7,72 +7,149 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:#050403;}
-body{position:relative;display:flex;align-items:center;}
-.frame{position:absolute;inset:0;border:1.2vh solid #2a0c0c;box-shadow:inset 0 0 4vh rgba(0,0,0,.8);pointer-events:none;z-index:3;}
-.marquee{width:100%;height:100%;overflow:hidden;display:flex;align-items:center;background:
+body{position:relative;}
+.frame{position:absolute;inset:0;border:1.4vh solid #2a0c0c;box-shadow:inset 0 0 4vh rgba(0,0,0,.85),inset 0 0 0 .35vh #5a1512;pointer-events:none;z-index:4;}
+.stage{position:absolute;inset:1.4vh;overflow:hidden;background:
  radial-gradient(ellipse at 50% 50%, #1a0b08 0%, #0b0504 70%, #040302 100%);}
-.track{display:flex;flex:none;white-space:nowrap;will-change:transform;
- animation:run linear infinite;}
-@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.seg{display:flex;flex:none;align-items:center;padding-right:9vw;font-weight:900;
- font-family:"Microsoft YaHei","Noto Sans SC","PingFang SC","Heiti SC",sans-serif;font-size:60vh;line-height:1;
- letter-spacing:.12em;}
-.seg .r{color:#ff2a1c;text-shadow:0 0 .6vh #ff3a2a,0 0 1.8vh #b00d0d,0 0 3.4vh #7a0606;}
-.seg .y{color:#ffd23a;text-shadow:0 0 .6vh #ffe27a,0 0 1.8vh #b07d00,0 0 3.4vh #7a5200;}
-.seg .sep{color:#8a1a12;font-size:44vh;margin:0 3.2vw;text-shadow:none;}
-body::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+.line{position:absolute;left:0;top:50%;white-space:nowrap;will-change:transform;
+ font-family:"Microsoft YaHei","Noto Sans SC","PingFang SC","Heiti SC",sans-serif;
+ font-weight:900;font-size:70vh;line-height:1;letter-spacing:.1em;visibility:hidden;}
+.line.r{color:#ff2a1c;text-shadow:0 0 .6vh #ff3a2a,0 0 1.8vh #b00d0d,0 0 3.4vh #7a0606;}
+.line.y{color:#ffd23a;text-shadow:0 0 .6vh #ffe27a,0 0 1.8vh #b07d00,0 0 3.4vh #7a5200;}
+body::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
  background-image:radial-gradient(circle, rgba(0,0,0,.55) 1.1px, transparent 1.7px);
  background-size:3px 3px;}
 </style>
 </head>
 <body>
+<div class="stage" id="stage"><div class="line r" id="line"></div></div>
 <div class="frame"></div>
-<div class="marquee">
-  <div class="track" id="track"></div>
-</div>
 <script>
+/*
+  可选 URL 参数（WebDisplays 屏幕网址后加 ?mode=1&dwell=2&gap=1&speed=14）：
+    mode  : 0 滚动不停 / 1 滚到中间停 / 2 静止单句停   默认 1
+    speed : 滚动速度，单位 vw/秒（越大越快）            默认 14
+    dwell : 停留秒数（mode 1 居中停、mode 2 静止显示）  默认 2
+    gap   : 一句消失后到下一句出现的间隔秒数            默认 1
+    color : 0 全红 / 1 全黄 / 2 红黄交替                默认 2
+*/
 (function(){
   var MSG = [
-    ['听党话　感党恩　跟党走','r'],
-    ['不忘初心　牢记使命','y'],
-    ['深入学习贯彻党的二十大精神','r'],
-    ['全面推进乡村振兴　建设宜居宜业和美乡村','y'],
-    ['共建文明村镇　共享美好生活','r'],
-    ['绿水青山就是金山银山','y'],
-    ['人民对美好生活的向往　就是我们的奋斗目标','r'],
-    ['党建引领基层治理　共建和谐美丽林地','y'],
-    ['发展壮大集体经济　走共同富裕道路','r'],
-    ['弘扬社会主义核心价值观','y'],
-    ['爱国　敬业　诚信　友善','r'],
-    ['村规民约人人守　文明乡风代代传','y'],
-    ['森林防火　人人有责','r'],
-    ['珍爱生命　远离毒品','y'],
-    ['传承优良家风　建设文明家庭','r'],
-    ['尊老爱幼　邻里和睦','y']
+    '听党话　感党恩　跟党走',
+    '不忘初心　牢记使命',
+    '深入学习贯彻党的二十大精神',
+    '全面推进乡村振兴　建设宜居宜业和美乡村',
+    '共建文明村镇　共享美好生活',
+    '绿水青山就是金山银山',
+    '人民对美好生活的向往　就是我们的奋斗目标',
+    '党建引领基层治理　共建和谐美丽林地',
+    '发展壮大集体经济　走共同富裕道路',
+    '弘扬社会主义核心价值观',
+    '爱国　敬业　诚信　友善',
+    '村规民约人人守　文明乡风代代传',
+    '森林防火　人人有责',
+    '珍爱生命　远离毒品',
+    '传承优良家风　建设文明家庭',
+    '尊老爱幼　邻里和睦'
   ];
-  var track = document.getElementById('track');
-  function seg(){
-    var s = document.createElement('div'); s.className='seg';
-    MSG.forEach(function(m, i){
-      var t = document.createElement('span'); t.className = m[1]; t.textContent = m[0];
-      s.appendChild(t);
-      if(i < MSG.length-1){ var p=document.createElement('span'); p.className='sep'; p.textContent='★'; s.appendChild(p); }
-    });
-    return s;
+  function num(name, def, min, max){
+    var v = parseFloat((new URLSearchParams(location.search)).get(name));
+    if(!isFinite(v)) return def;
+    return Math.max(min, Math.min(max, v));
   }
-  track.appendChild(seg());
-  track.appendChild(seg());
-  function fit(){
-    var trackW = track.scrollWidth;
-    var copyW = trackW/2;
-    if(!copyW) return;
-    var speed = Math.max(110, window.innerWidth * 0.16); // px/s，随屏宽略调
-    track.style.animationDuration = (copyW / speed) + 's';
+  var MODE  = num('mode', 1, 0, 2);
+  var SPEED = num('speed', 14, 1, 100);
+  var DWELL = num('dwell', 2, 0, 20);
+  var GAP   = num('gap', 1, 0, 20);
+  var COLOR = num('color', 2, 0, 2);
+
+  var stage = document.getElementById('stage');
+  var line  = document.getElementById('line');
+  var seq = 0;
+  var cur = null;
+  var phase = 'gap', phaseStart = performance.now();
+  var p0 = 0;
+
+  function setup(i){
+    seq = i;
+    line.classList.remove('r','y');
+    line.classList.add(COLOR === 2 ? (i % 2 ? 'y' : 'r') : (COLOR === 0 ? 'r' : 'y'));
+    line.textContent = MSG[i];
+    line.style.visibility = 'hidden';
+    var W = stage.clientWidth, H = stage.clientHeight;
+    var fs = H * 0.70;
+    line.style.fontSize = fs + 'px';
+    var tw = line.getBoundingClientRect().width;
+    if(MODE === 2 && tw > W * 0.97){
+      fs = fs * (W * 0.97) / tw;
+      line.style.fontSize = fs + 'px';
+      tw = line.getBoundingClientRect().width;
+    }
+    var pxSpeed = Math.max(1, W * SPEED / 100); // px/s
+    var m = {i:i, text:MSG[i], tw:tw, W:W, H:H, pxSpeed:pxSpeed};
+    if(MODE === 2){
+      m.x = (W - tw) / 2;
+      m.dur = Math.max(0.2, DWELL);
+    } else if(MODE === 1){
+      m.center = (W - tw) / 2;
+      m.half = (W - m.center) / pxSpeed;
+      m.dur = m.half * 2 + DWELL;
+    } else {
+      m.dur = (W + tw) / pxSpeed;
+    }
+    return m;
   }
-  fit();
-  window.addEventListener('resize', fit);
-  // 字体载入后重算一次
-  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(fit); }
+
+  function next(){
+    cur = setup((seq + 1) % MSG.length);
+    phase = 'run';
+    phaseStart = performance.now();
+    line.style.visibility = 'visible';
+  }
+
+  function restart(){
+    var i = cur ? cur.i : 0;
+    cur = setup(i);
+    phase = 'run';
+    phaseStart = performance.now();
+    line.style.visibility = 'visible';
+  }
+
+  function tick(now){
+    if(!cur){ next(); }
+    if(phase === 'gap'){
+      if(now - phaseStart >= GAP * 1000){ next(); }
+      requestAnimationFrame(tick);
+      return;
+    }
+    var e = (now - phaseStart) / 1000;
+    var x;
+    if(MODE === 2){
+      x = cur.x;
+    } else if(MODE === 1){
+      if(e < cur.half) x = cur.W - cur.pxSpeed * e;
+      else if(e < cur.half + DWELL) x = cur.center;
+      else x = cur.center - cur.pxSpeed * (e - cur.half - DWELL);
+    } else {
+      x = cur.W - cur.pxSpeed * e;
+    }
+    line.style.transform = 'translate(' + x + 'px,-50%)';
+    if(e >= cur.dur){
+      line.style.visibility = 'hidden';
+      phase = 'gap';
+      phaseStart = now;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('resize', function(){ restart(); });
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ restart(); }); }
+  cur = setup(0);
+  // 初始先留一个间隔也不突兀
+  phase = 'run';
+  phaseStart = performance.now();
+  line.style.visibility = 'visible';
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>
